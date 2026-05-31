@@ -98,7 +98,7 @@ function AuthLayout({ darkMode, setDarkMode, children }) {
 
 /* ── Root App ────────────────────────────────────────── */
 export default function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
 
   // Apply dark class to <html>
   useEffect(() => {
@@ -107,7 +107,7 @@ export default function App() {
   }, [darkMode]);
 
   return (
-    <div className="relative min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <div className="relative min-h-screen bg-sky-50/40 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300">
       {/* Mesh gradient overlay */}
       <div className="absolute inset-0 z-0 pointer-events-none transition-all duration-500 mesh-gradient-light dark:mesh-gradient-dark" />
 

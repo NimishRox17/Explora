@@ -3,18 +3,19 @@
 @theme {
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Outfit', sans-serif;
+  --font-serif: 'Playfair Display', serif;
 
-  --color-brand-50: #f5f3ff;
-  --color-brand-100: #ede9fe;
-  --color-brand-200: #ddd6fe;
-  --color-brand-300: #c4b5fd;
-  --color-brand-400: #a78bfa;
-  --color-brand-500: #8b5cf6;
-  --color-brand-600: #7c3aed;
-  --color-brand-700: #6d28d9;
-  --color-brand-800: #5b21b6;
-  --color-brand-900: #4c1d95;
-  --color-brand-950: #2e1065;
+  --color-brand-50: #f0f9ff;
+  --color-brand-100: #e0f2fe;
+  --color-brand-200: #bae6fd;
+  --color-brand-300: #7dd3fc;
+  --color-brand-400: #38bdf8;
+  --color-brand-500: #0ea5e9;
+  --color-brand-600: #0284c7;
+  --color-brand-700: #0369a1;
+  --color-brand-800: #075985;
+  --color-brand-900: #0c4a6e;
+  --color-brand-950: #082f49;
 
   --animate-fade-in: fadeIn 0.5s ease-out forwards;
   --animate-fade-in-delayed: fadeIn 0.8s ease-out forwards;
@@ -22,6 +23,18 @@
   --animate-slide-up-delayed: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   --animate-pulse-slow: pulseGlow 8s ease-in-out infinite;
   --animate-spin-slow: spin 12s linear infinite;
+
+  /* Custom Tropical/Beach Animations */
+  --animate-palm-sway-left: palmSwayLeft 6s ease-in-out infinite;
+  --animate-palm-sway-right: palmSwayRight 5s ease-in-out infinite;
+  --animate-wave-move-fast: waveMove 12s linear infinite;
+  --animate-wave-move-slow: waveMove 20s linear infinite;
+  --animate-cloud-drift-slow: cloudDrift 28s ease-in-out infinite;
+  --animate-cloud-drift-fast: cloudDrift 18s ease-in-out infinite;
+  --animate-seagull-arc: seagullArc 16s linear infinite;
+  --animate-plane-fly: planeFly 25s linear infinite;
+  --animate-float-slow: floatSlow 5s ease-in-out infinite;
+  --animate-ocean-shimmer: oceanShimmer 4s ease-in-out infinite;
 
   @keyframes fadeIn {
     0% { opacity: 0; }
@@ -35,46 +48,87 @@
     0%, 100% { opacity: 0.15; transform: scale(1); }
     50% { opacity: 0.25; transform: scale(1.05); }
   }
+  @keyframes palmSwayLeft {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-3deg) skewX(-1deg); }
+  }
+  @keyframes palmSwayRight {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(3deg) skewX(1deg); }
+  }
+  @keyframes waveMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes cloudDrift {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(60px); }
+  }
+  @keyframes seagullArc {
+    0% { transform: translate(-10vw, 15vh) scale(0.5); opacity: 0; }
+    10% { opacity: 0.8; }
+    50% { transform: translate(50vw, 5vh) scale(0.7); }
+    90% { opacity: 0.8; }
+    100% { transform: translate(110vw, 12vh) scale(0.5); opacity: 0; }
+  }
+  @keyframes planeFly {
+    0% { transform: translate(-15vw, 4vh) rotate(3deg) scale(0.6); opacity: 0; }
+    5% { opacity: 0.7; }
+    95% { opacity: 0.7; }
+    100% { transform: translate(110vw, -3vh) rotate(3deg) scale(0.6); opacity: 0; }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes oceanShimmer {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.65; }
+  }
 }
 
 /* Custom Base Elements */
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50 antialiased transition-colors duration-300 ease-in-out font-sans overflow-x-hidden;
+    @apply bg-sky-50/40 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-300 ease-in-out font-sans overflow-x-hidden;
   }
 }
 
 /* Custom Utility Rules (Tailwind v4 @utility) */
 @utility glassmorphism {
-  @apply bg-white/70 dark:bg-slate-900/60 backdrop-blur-md border border-white/20 dark:border-slate-800/40;
+  @apply bg-white/70 dark:bg-slate-900/60 backdrop-blur-md border border-white/30 dark:border-slate-800/40;
 }
 
 @utility glassmorphism-card {
-  @apply bg-white/65 dark:bg-slate-900/50 backdrop-blur-lg border border-slate-200/50 dark:border-slate-800/30 shadow-xl shadow-slate-100/10 dark:shadow-black/20;
+  @apply bg-white/75 dark:bg-slate-900/60 backdrop-blur-lg border border-white/40 dark:border-slate-800/40 shadow-xl shadow-sky-950/5 dark:shadow-black/35;
 }
 
 @utility glassmorphism-nav {
-  @apply bg-white/75 dark:bg-slate-950/75 backdrop-blur-lg border-b border-slate-200/45 dark:border-slate-800/40;
+  @apply bg-white/80 dark:bg-slate-950/75 backdrop-blur-lg border-b border-sky-100/60 dark:border-slate-800/40;
 }
 
 @utility text-gradient {
-  @apply bg-clip-text text-transparent bg-linear-to-r from-violet-600 to-teal-500 dark:from-violet-400 dark:to-teal-400;
+  @apply bg-clip-text text-transparent bg-linear-to-r from-sky-600 via-cyan-600 to-emerald-500 dark:from-sky-400 dark:via-cyan-400 dark:to-emerald-400;
+}
+
+@utility text-gradient-sunset {
+  @apply bg-clip-text text-transparent bg-linear-to-r from-amber-500 via-orange-500 to-rose-500;
 }
 
 @utility mesh-gradient-light {
-  background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,0) 0, transparent 50%),
-                    radial-gradient(at 50% 0%, hsla(255,83%,95%,0.6) 0, transparent 50%),
-                    radial-gradient(at 100% 0%, hsla(170,83%,95%,0.5) 0, transparent 50%),
-                    radial-gradient(at 0% 100%, hsla(255,83%,95%,0.3) 0, transparent 50%),
-                    radial-gradient(at 100% 100%, hsla(170,83%,95%,0.3) 0, transparent 50%);
+  background-image: radial-gradient(at 0% 0%, hsla(199, 85%, 93%, 0.9) 0, transparent 55%),
+                    radial-gradient(at 50% 0%, hsla(180, 85%, 95%, 0.8) 0, transparent 50%),
+                    radial-gradient(at 100% 0%, hsla(38, 90%, 94%, 0.7) 0, transparent 55%),
+                    radial-gradient(at 100% 100%, hsla(34, 100%, 96%, 0.9) 0, transparent 50%),
+                    radial-gradient(at 0% 100%, hsla(185, 70%, 93%, 0.4) 0, transparent 50%);
 }
 
 @utility mesh-gradient-dark {
-  background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%),
-                    radial-gradient(at 50% 0%, hsla(255,60%,15%,0.4) 0, transparent 50%),
-                    radial-gradient(at 100% 0%, hsla(170,60%,15%,0.3) 0, transparent 50%),
-                    radial-gradient(at 0% 100%, hsla(255,60%,10%,0.2) 0, transparent 50%),
-                    radial-gradient(at 100% 100%, hsla(170,60%,10%,0.2) 0, transparent 50%);
+  background-image: radial-gradient(at 0% 0%, hsla(202, 85%, 8%, 1) 0, transparent 50%),
+                    radial-gradient(at 50% 0%, hsla(190, 80%, 10%, 0.7) 0, transparent 50%),
+                    radial-gradient(at 100% 0%, hsla(215, 60%, 12%, 0.6) 0, transparent 50%),
+                    radial-gradient(at 0% 100%, hsla(200, 70%, 7%, 0.5) 0, transparent 50%),
+                    radial-gradient(at 100% 100%, hsla(220, 80%, 6%, 0.5) 0, transparent 50%);
 }
 
 /* Custom Scrollbars */
@@ -84,11 +138,11 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-slate-100 dark:bg-slate-900;
+  @apply bg-sky-50/50 dark:bg-slate-900;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 dark:bg-slate-700 rounded-full hover:bg-slate-400 dark:hover:bg-slate-600 transition-colors;
+  @apply bg-sky-200 dark:bg-slate-700 rounded-full hover:bg-sky-300 dark:hover:bg-slate-600 transition-colors;
 }
 
 /* Smooth Scrolling */

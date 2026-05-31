@@ -27,15 +27,20 @@ export default function Testimonials() {
   ];
 
   return (
-    <section id="testimonials" className="py-24 relative overflow-hidden bg-slate-100/50 dark:bg-slate-900/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="testimonials" className="py-24 relative overflow-hidden bg-gradient-to-b from-amber-50/20 via-amber-50/40 to-sky-50/30 dark:from-slate-950 dark:via-slate-900/40 dark:to-slate-950">
+      
+      {/* Background blurs */}
+      <div className="absolute top-1/3 left-1/4 -translate-y-1/2 w-80 h-80 bg-sky-200/10 dark:bg-sky-500/5 rounded-full filter blur-[80px] pointer-events-none" />
+      <div className="absolute bottom-1/3 right-1/4 translate-y-1/2 w-80 h-80 bg-amber-100/10 dark:bg-orange-500/5 rounded-full filter blur-[80px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header Heading */}
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-slate-900 dark:text-white mb-4">
+          <h2 className="font-serif font-extrabold text-3xl sm:text-5xl tracking-normal text-sky-950 dark:text-white mb-4">
             Traveler Testimonials
           </h2>
-          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400">
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-medium">
             Hear from global explorers who have structured their vacations using the Explora travel engine.
           </p>
         </div>
@@ -45,10 +50,10 @@ export default function Testimonials() {
           {testimonials.map((test, idx) => (
             <div
               key={idx}
-              className="group p-8 rounded-3xl glassmorphism-card border border-slate-200/50 dark:border-slate-800/40 relative hover:shadow-xl hover:scale-[1.03] transition-all duration-350 flex flex-col justify-between text-left"
+              className="group p-8 rounded-3xl glassmorphism-card border border-white/50 dark:border-slate-800/40 relative hover:shadow-2xl hover:scale-[1.03] transition-all duration-300 flex flex-col justify-between text-left bg-white/70 dark:bg-slate-900/60"
             >
-              {/* Quote Graphic decoration */}
-              <Quote className="absolute top-6 right-8 h-10 w-10 text-slate-200 dark:text-slate-800 pointer-events-none" />
+              {/* Quote Graphic decoration (sunset orange accent) */}
+              <Quote className="absolute top-6 right-8 h-10 w-10 text-orange-200/40 dark:text-orange-950/20 pointer-events-none transition-transform group-hover:scale-105" />
 
               <div>
                 {/* Visual Stars */}
@@ -59,7 +64,7 @@ export default function Testimonials() {
                 </div>
 
                 {/* Main Review text */}
-                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-350 font-normal leading-relaxed italic mb-8 relative z-10">
+                <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-normal leading-relaxed italic mb-8 relative z-10 font-medium">
                   "{test.comment}"
                 </p>
               </div>
@@ -69,13 +74,13 @@ export default function Testimonials() {
                 <img
                   src={test.avatar}
                   alt={test.name}
-                  className="h-12 w-12 rounded-full object-cover border-2 border-violet-500/20 shadow-md group-hover:scale-105 transition-transform"
+                  className="h-12 w-12 rounded-full object-cover border-2 border-sky-500/30 dark:border-sky-500/20 shadow-md group-hover:scale-105 transition-transform"
                 />
                 <div>
-                  <h4 className="font-display font-bold text-sm sm:text-base text-slate-800 dark:text-white">
+                  <h4 className="font-display font-bold text-sm sm:text-base text-sky-950 dark:text-white">
                     {test.name}
                   </h4>
-                  <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                     {test.role}
                   </p>
                 </div>

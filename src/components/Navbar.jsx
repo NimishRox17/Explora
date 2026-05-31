@@ -67,10 +67,10 @@ export default function Navbar({ darkMode, setDarkMode }) {
 
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group shrink-0">
-            <div className="p-2 rounded-xl bg-violet-600 text-white shadow-md shadow-violet-500/20 group-hover:scale-105 transition-all">
-              <Compass className="h-5 w-5" />
+            <div className="p-2 rounded-xl bg-sky-600 text-white shadow-md shadow-sky-500/20 group-hover:scale-105 transition-all">
+              <Compass className="h-5 w-5 animate-spin-slow" />
             </div>
-            <span className="font-display font-bold text-2xl tracking-wide text-slate-800 dark:text-white group-hover:opacity-90 transition-opacity">
+            <span className="font-display font-bold text-2xl tracking-wide text-sky-950 dark:text-white group-hover:opacity-90 transition-opacity">
               Explora
             </span>
           </Link>
@@ -81,7 +81,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
               <a
                 key={link.name}
                 href={link.href}
-                className="font-medium text-sm text-slate-600 hover:text-violet-600 dark:text-slate-300 dark:hover:text-violet-400 transition-colors"
+                className="font-semibold text-sm text-sky-900 hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400 transition-colors"
               >
                 {link.name}
               </a>
@@ -93,10 +93,10 @@ export default function Navbar({ darkMode, setDarkMode }) {
             {/* Theme Toggle */}
             <button
               onClick={() => setDarkMode(!darkMode)}
-              className="p-2 rounded-xl border border-slate-200/50 dark:border-slate-800/40 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-50 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all duration-200"
+              className="p-2 rounded-xl border border-sky-100/50 dark:border-slate-800/40 text-sky-800 hover:text-sky-950 dark:text-slate-400 dark:hover:text-slate-50 hover:bg-sky-50/50 dark:hover:bg-slate-800/60 transition-all duration-200"
               aria-label="Toggle Theme"
             >
-              {darkMode ? <Sun className="h-5 w-5 text-amber-400" /> : <Moon className="h-5 w-5" />}
+              {darkMode ? <Sun className="h-5 w-5 text-amber-400" /> : <Moon className="h-5 w-5 text-sky-600" />}
             </button>
 
             {/* Authenticated State */}
@@ -104,42 +104,42 @@ export default function Navbar({ darkMode, setDarkMode }) {
               <div className="relative" ref={avatarRef}>
                 <button
                   onClick={() => setAvatarOpen((v) => !v)}
-                  className="flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-2xl border border-slate-200/50 dark:border-slate-800/40 hover:bg-slate-100/80 dark:hover:bg-slate-800/50 transition-all"
+                  className="flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-2xl border border-sky-100/50 dark:border-slate-800/40 hover:bg-sky-50/50 dark:hover:bg-slate-800/50 transition-all"
                   aria-expanded={avatarOpen}
                   aria-label="User menu"
                 >
                   {/* Avatar */}
-                  <div className="h-8 w-8 rounded-xl overflow-hidden bg-violet-100 dark:bg-violet-900 shrink-0 border border-violet-200 dark:border-violet-800">
+                  <div className="h-8 w-8 rounded-xl overflow-hidden bg-sky-100 dark:bg-sky-900 shrink-0 border border-sky-200 dark:border-sky-800">
                     {user?.avatar ? (
                       <img src={user.avatar} alt={user.name} className="h-full w-full object-cover" />
                     ) : (
-                      <span className="h-full w-full flex items-center justify-center text-xs font-bold text-violet-600 dark:text-violet-400">
+                      <span className="h-full w-full flex items-center justify-center text-xs font-bold text-sky-600 dark:text-sky-400">
                         {getInitials(user?.name)}
                       </span>
                     )}
                   </div>
-                  <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 max-w-[100px] truncate">
+                  <span className="text-sm font-semibold text-sky-950 dark:text-slate-200 max-w-[100px] truncate">
                     {user?.name?.split(' ')[0] || 'Account'}
                   </span>
-                  <ChevronDown className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${avatarOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`h-4 w-4 text-sky-600/70 transition-transform duration-200 ${avatarOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 {/* Dropdown */}
                 {avatarOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-56 glassmorphism-card rounded-2xl border border-slate-200/50 dark:border-slate-800/40 overflow-hidden shadow-xl shadow-slate-200/20 dark:shadow-black/30 animate-fade-in">
+                  <div className="absolute right-0 top-full mt-2 w-56 glassmorphism-card rounded-2xl border border-sky-100/50 dark:border-slate-800/40 overflow-hidden shadow-xl shadow-sky-950/5 dark:shadow-black/30 animate-fade-in">
                     {/* User info */}
-                    <div className="px-4 py-3.5 border-b border-slate-200/50 dark:border-slate-800/40">
-                      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-0.5">Signed in as</p>
-                      <p className="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">{user?.name}</p>
-                      <p className="text-xs text-slate-400 dark:text-slate-500 truncate">{user?.email}</p>
+                    <div className="px-4 py-3.5 border-b border-sky-100/50 dark:border-slate-800/40">
+                      <p className="text-xs font-semibold text-sky-600/60 dark:text-slate-400 uppercase tracking-wider mb-0.5">Signed in as</p>
+                      <p className="text-sm font-bold text-sky-950 dark:text-slate-100 truncate">{user?.name}</p>
+                      <p className="text-xs text-sky-800/50 dark:text-slate-500 truncate">{user?.email}</p>
                     </div>
 
                     <div className="p-2">
                       <button
                         onClick={() => { setAvatarOpen(false); navigate('/'); }}
-                        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors text-left"
+                        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-sky-900 dark:text-slate-300 hover:bg-sky-50/50 dark:hover:bg-slate-800/60 transition-colors text-left"
                       >
-                        <LayoutDashboard className="h-4 w-4 text-violet-500" />
+                        <LayoutDashboard className="h-4 w-4 text-sky-600" />
                         Dashboard
                       </button>
                       <button
@@ -158,13 +158,13 @@ export default function Navbar({ darkMode, setDarkMode }) {
               <>
                 <Link
                   to="/login"
-                  className="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-slate-50 transition-colors"
+                  className="px-4 py-2 text-sm font-semibold text-sky-900 hover:text-sky-950 dark:text-slate-300 dark:hover:text-slate-50 transition-colors"
                 >
                   Login
                 </Link>
                 <Link
                   to="/signup"
-                  className="px-5 py-2.5 text-sm font-semibold rounded-xl text-white bg-violet-600 hover:bg-violet-700 active:scale-95 shadow-md shadow-violet-500/10 hover:shadow-violet-500/25 transition-all"
+                  className="px-5 py-2.5 text-sm font-semibold rounded-xl text-white bg-sky-600 hover:bg-sky-700 active:scale-95 shadow-md shadow-sky-500/10 hover:shadow-sky-500/25 transition-all"
                 >
                   Sign Up
                 </Link>
@@ -176,19 +176,19 @@ export default function Navbar({ darkMode, setDarkMode }) {
           <div className="flex items-center space-x-2 md:hidden">
             <button
               onClick={() => setDarkMode(!darkMode)}
-              className="p-2 rounded-xl border border-slate-200/50 dark:border-slate-800/40 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all"
+              className="p-2 rounded-xl border border-sky-100/50 dark:border-slate-800/40 text-sky-800 dark:text-slate-400 hover:bg-sky-50/50 dark:hover:bg-slate-800/60 transition-all"
               aria-label="Toggle Theme"
             >
-              {darkMode ? <Sun className="h-5 w-5 text-amber-400" /> : <Moon className="h-5 w-5" />}
+              {darkMode ? <Sun className="h-5 w-5 text-amber-400" /> : <Moon className="h-5 w-5 text-sky-600" />}
             </button>
 
             {/* Mobile avatar (if logged in) */}
             {isAuthenticated && (
-              <div className="h-8 w-8 rounded-xl overflow-hidden bg-violet-100 dark:bg-violet-900 shrink-0 border border-violet-200 dark:border-violet-800">
+              <div className="h-8 w-8 rounded-xl overflow-hidden bg-sky-100 dark:bg-sky-900 shrink-0 border border-sky-200 dark:border-sky-800">
                 {user?.avatar ? (
                   <img src={user.avatar} alt={user.name} className="h-full w-full object-cover" />
                 ) : (
-                  <span className="h-full w-full flex items-center justify-center text-xs font-bold text-violet-600 dark:text-violet-400">
+                  <span className="h-full w-full flex items-center justify-center text-xs font-bold text-sky-600 dark:text-sky-400">
                     {getInitials(user?.name)}
                   </span>
                 )}
@@ -197,7 +197,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
 
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-xl border border-slate-200/50 dark:border-slate-800/40 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all"
+              className="p-2 rounded-xl border border-sky-100/50 dark:border-slate-800/40 text-sky-800 dark:text-slate-300 hover:bg-sky-50/50 dark:hover:bg-slate-800/60 transition-all"
               aria-expanded={isOpen}
             >
               {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -210,30 +210,30 @@ export default function Navbar({ darkMode, setDarkMode }) {
       <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
         isOpen ? 'max-h-screen opacity-100 mt-2' : 'max-h-0 opacity-0 pointer-events-none'
       }`}>
-        <div className="px-4 pt-2 pb-6 space-y-1 border-t border-slate-200/45 dark:border-slate-800/40 glassmorphism-nav">
+        <div className="px-4 pt-2 pb-6 space-y-1 border-t border-sky-100/45 dark:border-slate-800/40 glassmorphism-nav font-medium">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:text-violet-600 dark:text-slate-300 dark:hover:text-violet-400 dark:hover:bg-slate-800/40 transition-all"
+              className="block px-3 py-2.5 rounded-xl text-base font-semibold text-sky-900 hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-400 dark:hover:bg-slate-800/40 transition-all"
             >
               {link.name}
             </a>
           ))}
 
-          <div className="pt-4 border-t border-slate-200/50 dark:border-slate-800/40 space-y-2">
+          <div className="pt-4 border-t border-sky-100/50 dark:border-slate-800/40 space-y-2">
             {isAuthenticated ? (
               <>
                 <div className="px-3 py-2">
-                  <p className="text-xs font-semibold text-slate-400 dark:text-slate-500">Signed in as</p>
-                  <p className="text-sm font-bold text-slate-800 dark:text-white truncate">{user?.name}</p>
+                  <p className="text-xs font-semibold text-sky-600 dark:text-slate-500">Signed in as</p>
+                  <p className="text-sm font-bold text-sky-950 dark:text-white truncate">{user?.name}</p>
                 </div>
                 <button
                   onClick={() => { setIsOpen(false); navigate('/'); }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/40 transition-all text-left"
+                  className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-sky-900 dark:text-slate-300 hover:bg-sky-50/50 dark:hover:bg-slate-800/40 transition-all text-left"
                 >
-                  <LayoutDashboard className="h-4 w-4 text-violet-500" />
+                  <Compass className="h-4 w-4 text-sky-600" />
                   Dashboard
                 </button>
                 <button
@@ -249,14 +249,14 @@ export default function Navbar({ darkMode, setDarkMode }) {
                 <Link
                   to="/login"
                   onClick={() => setIsOpen(false)}
-                  className="block w-full py-2.5 text-center text-sm font-semibold rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/40 transition-colors"
+                  className="block w-full py-2.5 text-center text-sm font-semibold rounded-xl text-sky-900 dark:text-slate-300 hover:bg-sky-50/50 dark:hover:bg-slate-800/40 transition-colors"
                 >
                   Login
                 </Link>
                 <Link
                   to="/signup"
                   onClick={() => setIsOpen(false)}
-                  className="block w-full py-2.5 text-center text-sm font-semibold rounded-xl text-white bg-violet-600 hover:bg-violet-700 shadow-md shadow-violet-500/10 transition-all"
+                  className="block w-full py-2.5 text-center text-sm font-semibold rounded-xl text-white bg-sky-600 hover:bg-sky-700 shadow-md shadow-sky-500/10 transition-all"
                 >
                   Sign Up
                 </Link>

@@ -31,11 +31,11 @@ export default function ItineraryPlanner({
   const [checkedPackItems, setCheckedPackItems] = useState({});
 
   const loadingSteps = [
-    "Reading flight patterns and weather models...",
-    "Scanning premier accommodation portals within budget...",
-    "Curating culinary hotspots and high-rated experiences...",
-    "Designing logical daily route progressions...",
-    "Finalizing customized Explora digital itinerary..."
+    "Reading island winds and weather models...",
+    "Scanning premier tropical resorts and retreats...",
+    "Curating authentic local dining and excursions...",
+    "Optimizing scenic daily routes...",
+    "Finalizing customized Explora luxury digital itinerary..."
   ];
 
   // Simulating the AI plan generation
@@ -66,7 +66,7 @@ export default function ItineraryPlanner({
 
   if (!isGenerating && !hasPlan) return null;
 
-  // Let's dynamically calculate pricing splits based on budget
+  // Calculate pricing splits based on budget
   const accomodationCost = Math.round(budget * 0.35);
   const flightCost = Math.round(budget * 0.25);
   const foodCost = Math.round(budget * 0.20);
@@ -141,7 +141,6 @@ export default function ItineraryPlanner({
     ];
 
     const filterActivity = (list, dayIndex) => {
-      // Find matching interest categories or fall back to index cycling
       const matches = list.filter(act => interests.includes(act.category));
       if (matches.length > 0) {
         return matches[dayIndex % matches.length].text;
@@ -183,76 +182,78 @@ export default function ItineraryPlanner({
   };
 
   return (
-    <section id="planner" className="py-24 relative overflow-hidden bg-slate-50/50 dark:bg-slate-950/30">
+    <section id="planner" className="py-24 relative overflow-hidden bg-sky-50/20 dark:bg-slate-950/30">
+      
       {/* Background shape */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-180 h-180 bg-teal-500/5 dark:bg-teal-500/3 rounded-full filter blur-[120px] pointer-events-none animate-pulse-glow" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-180 h-180 bg-sky-500/5 dark:bg-sky-500/3 rounded-full filter blur-[120px] pointer-events-none animate-pulse-glow" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 w-full">
         
         {/* Loading AI Planning State */}
         {isGenerating && (
-          <div className="p-8 sm:p-12 rounded-3xl glassmorphism-card text-center flex flex-col items-center justify-center border border-white/20 dark:border-slate-800/20 shadow-2xl relative overflow-hidden min-h-[400px]">
-            {/* Pulsing AI Indicator */}
-            <div className="p-5 rounded-2xl bg-linear-to-tr from-violet-600 to-teal-400 text-white shadow-xl shadow-violet-500/20 mb-8 animate-bounce relative">
+          <div className="p-8 sm:p-12 rounded-3xl glassmorphism-card text-center flex flex-col items-center justify-center border border-white/40 dark:border-slate-800/30 shadow-2xl relative overflow-hidden min-h-[400px]">
+            
+            {/* Pulsing AI Indicator (Ocean/Teal gradient) */}
+            <div className="p-5 rounded-2xl bg-linear-to-tr from-sky-600 to-emerald-400 text-white shadow-xl shadow-sky-500/20 mb-8 animate-bounce relative">
               <Sparkles className="h-10 w-10" />
             </div>
 
             {/* Spinner Progress bar */}
-            <div className="w-full max-w-md h-2 bg-slate-200 dark:bg-slate-800 rounded-full mb-6 overflow-hidden">
+            <div className="w-full max-w-md h-2 bg-sky-100 dark:bg-slate-800 rounded-full mb-6 overflow-hidden">
               <div 
-                className="h-full bg-linear-to-r from-violet-600 to-teal-400 rounded-full transition-all duration-700 ease-out"
+                className="h-full bg-linear-to-r from-sky-600 to-emerald-400 rounded-full transition-all duration-700 ease-out"
                 style={{ width: `${((loadingStep + 1) / loadingSteps.length) * 100}%` }}
               />
             </div>
 
             {/* Text description carousel */}
             <div className="h-16 flex items-center justify-center">
-              <p className="text-lg font-display font-semibold text-slate-800 dark:text-slate-200 animate-pulse text-gradient">
+              <p className="text-lg font-display font-semibold text-sky-950 dark:text-slate-200 animate-pulse text-gradient">
                 {loadingSteps[loadingStep]}
               </p>
             </div>
             
-            <p className="text-xs text-slate-400 dark:text-slate-500 uppercase tracking-widest mt-6 font-semibold">
-              Step {loadingStep + 1} of {loadingSteps.length} • Explora AI Engine
+            <p className="text-xs text-sky-700/60 dark:text-slate-500 uppercase tracking-widest mt-6 font-semibold">
+              Step {loadingStep + 1} of {loadingSteps.length} · Explora AI Engine
             </p>
           </div>
         )}
 
         {/* Generated Itinerary Plan Dashboard */}
         {!isGenerating && hasPlan && (
-          <div className="rounded-3xl glassmorphism-card border border-white/25 dark:border-slate-800/30 shadow-2xl overflow-hidden animate-slide-up">
+          <div className="rounded-3xl glassmorphism-card border border-white/50 dark:border-slate-800/40 shadow-2xl overflow-hidden animate-slide-up">
             
             {/* Header Hero Banner */}
-            <div className="p-6 sm:p-8 bg-linear-to-r from-violet-600/90 to-teal-600/90 dark:from-violet-950/70 dark:to-teal-950/70 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-white/10">
-              <div>
+            <div className="p-6 sm:p-8 bg-linear-to-r from-sky-600 via-cyan-600 to-emerald-500 dark:from-sky-950/80 dark:to-cyan-950/70 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-white/10">
+              <div className="text-left">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white font-semibold text-xs tracking-wider uppercase mb-3 backdrop-blur-md">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  AI Plan Formulated
+                  <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+                  Island Itinerary Formulated
                 </span>
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-tight">
+                <h2 className="font-serif font-extrabold text-2xl sm:text-3xl tracking-tight leading-tight">
                   Your Custom Trip to {destination}
                 </h2>
               </div>
               <div className="flex flex-wrap items-center gap-4 text-xs font-semibold uppercase tracking-wider text-slate-100/95">
-                <span className="flex items-center gap-1 bg-black/10 px-3 py-1.5 rounded-xl backdrop-blur-md">
-                  <Calendar className="h-4 w-4 text-teal-300" />
+                <span className="flex items-center gap-1 bg-black/10 px-3 py-1.5 rounded-xl backdrop-blur-md border border-white/10">
+                  <Calendar className="h-4 w-4 text-amber-300" />
                   {duration} Days
                 </span>
-                <span className="flex items-center gap-1 bg-black/10 px-3 py-1.5 rounded-xl backdrop-blur-md">
-                  <DollarSign className="h-4 w-4 text-teal-300" />
+                <span className="flex items-center gap-1 bg-black/10 px-3 py-1.5 rounded-xl backdrop-blur-md border border-white/10">
+                  <DollarSign className="h-4 w-4 text-amber-300" />
                   ${budget} Max
                 </span>
               </div>
             </div>
 
             {/* Navigation Tabs */}
-            <div className="flex border-b border-slate-200/50 dark:border-slate-800/40 bg-white/30 dark:bg-slate-900/10">
+            <div className="flex border-b border-sky-100 dark:border-slate-800/40 bg-white/40 dark:bg-slate-900/10">
               <button
                 onClick={() => setActiveTab('overview')}
-                className={`flex-1 py-4 font-semibold text-xs sm:text-sm uppercase tracking-wider transition-colors border-b-2 flex items-center justify-center gap-2 ${
+                className={`flex-1 py-4 font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors border-b-2 flex items-center justify-center gap-2 ${
                   activeTab === 'overview'
-                    ? 'border-violet-600 text-violet-600 dark:border-violet-400 dark:text-violet-400 bg-slate-50/50 dark:bg-slate-900/20'
-                    : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'
+                    ? 'border-sky-600 text-sky-600 dark:border-sky-400 dark:text-sky-400 bg-white/60 dark:bg-slate-900/20'
+                    : 'border-transparent text-sky-900/60 hover:text-sky-950 dark:hover:text-slate-350'
                 }`}
               >
                 <TrendingUp className="h-4 w-4" />
@@ -260,10 +261,10 @@ export default function ItineraryPlanner({
               </button>
               <button
                 onClick={() => setActiveTab('itinerary')}
-                className={`flex-1 py-4 font-semibold text-xs sm:text-sm uppercase tracking-wider transition-colors border-b-2 flex items-center justify-center gap-2 ${
+                className={`flex-1 py-4 font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors border-b-2 flex items-center justify-center gap-2 ${
                   activeTab === 'itinerary'
-                    ? 'border-violet-600 text-violet-600 dark:border-violet-400 dark:text-violet-400 bg-slate-50/50 dark:bg-slate-900/20'
-                    : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'
+                    ? 'border-sky-600 text-sky-600 dark:border-sky-400 dark:text-sky-400 bg-white/60 dark:bg-slate-900/20'
+                    : 'border-transparent text-sky-900/60 hover:text-sky-950 dark:hover:text-slate-350'
                 }`}
               >
                 <Map className="h-4 w-4" />
@@ -271,10 +272,10 @@ export default function ItineraryPlanner({
               </button>
               <button
                 onClick={() => setActiveTab('packing')}
-                className={`flex-1 py-4 font-semibold text-xs sm:text-sm uppercase tracking-wider transition-colors border-b-2 flex items-center justify-center gap-2 ${
+                className={`flex-1 py-4 font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors border-b-2 flex items-center justify-center gap-2 ${
                   activeTab === 'packing'
-                    ? 'border-violet-600 text-violet-600 dark:border-violet-400 dark:text-violet-400 bg-slate-50/50 dark:bg-slate-900/20'
-                    : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'
+                    ? 'border-sky-600 text-sky-600 dark:border-sky-400 dark:text-sky-400 bg-white/60 dark:bg-slate-900/20'
+                    : 'border-transparent text-sky-900/60 hover:text-sky-950 dark:hover:text-slate-350'
                 }`}
               >
                 <Luggage className="h-4 w-4" />
@@ -287,45 +288,45 @@ export default function ItineraryPlanner({
               
               {/* Tab 1: Overview and Budget */}
               {activeTab === 'overview' && (
-                <div className="space-y-8 animate-fade-in">
+                <div className="space-y-8 animate-fade-in text-left">
                   
                   {/* Summary Stat Grid */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="p-4 rounded-2xl bg-white/40 dark:bg-slate-900/40 border border-slate-200/50 dark:border-slate-800/40 text-center">
-                      <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">Total Estimated</p>
-                      <p className="text-2xl font-display font-extrabold text-slate-800 dark:text-white">${totalCost.toLocaleString()}</p>
+                    <div className="p-4 rounded-2xl bg-white/40 dark:bg-slate-900/40 border border-sky-100 dark:border-slate-800/40 text-center">
+                      <p className="text-xs font-semibold text-sky-900/60 dark:text-slate-500 uppercase tracking-wider mb-1">Total Estimated</p>
+                      <p className="text-2xl font-display font-extrabold text-sky-950 dark:text-white">${totalCost.toLocaleString()}</p>
                     </div>
-                    <div className="p-4 rounded-2xl bg-white/40 dark:bg-slate-900/40 border border-slate-200/50 dark:border-slate-800/40 text-center">
-                      <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">Daily Allowance</p>
-                      <p className="text-2xl font-display font-extrabold text-teal-600 dark:text-teal-400">${dailySpend}</p>
+                    <div className="p-4 rounded-2xl bg-white/40 dark:bg-slate-900/40 border border-sky-100 dark:border-slate-800/40 text-center">
+                      <p className="text-xs font-semibold text-sky-900/60 dark:text-slate-500 uppercase tracking-wider mb-1">Daily Allowance</p>
+                      <p className="text-2xl font-display font-extrabold text-emerald-600 dark:text-emerald-400">${dailySpend}</p>
                     </div>
-                    <div className="p-4 rounded-2xl bg-white/40 dark:bg-slate-900/40 border border-slate-200/50 dark:border-slate-800/40 text-center">
-                      <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">Travel Style</p>
-                      <p className="text-sm font-display font-extrabold text-violet-600 dark:text-violet-400 uppercase tracking-wider mt-1.5">
+                    <div className="p-4 rounded-2xl bg-white/40 dark:bg-slate-900/40 border border-sky-100 dark:border-slate-800/40 text-center">
+                      <p className="text-xs font-semibold text-sky-900/60 dark:text-slate-500 uppercase tracking-wider mb-1">Travel Style</p>
+                      <p className="text-sm font-display font-extrabold text-sky-600 dark:text-sky-400 uppercase tracking-wider mt-1.5">
                         {budget < 2500 ? '🎒 Budget Friendly' : budget < 6000 ? '🌟 Moderate Explorer' : '💎 Elite Luxury'}
                       </p>
                     </div>
-                    <div className="p-4 rounded-2xl bg-white/40 dark:bg-slate-900/40 border border-slate-200/50 dark:border-slate-800/40 text-center">
-                      <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">Generated In</p>
-                      <p className="text-2xl font-display font-extrabold text-slate-800 dark:text-white">2.8s</p>
+                    <div className="p-4 rounded-2xl bg-white/40 dark:bg-slate-900/40 border border-sky-100 dark:border-slate-800/40 text-center">
+                      <p className="text-xs font-semibold text-sky-900/60 dark:text-slate-500 uppercase tracking-wider mb-1">Generated In</p>
+                      <p className="text-2xl font-display font-extrabold text-sky-950 dark:text-white">2.8s</p>
                     </div>
                   </div>
 
                   {/* Budget Allocation Progress Bars */}
                   <div>
-                    <h3 className="text-base font-bold text-slate-800 dark:text-slate-100 mb-5 flex items-center gap-1.5">
-                      <DollarSign className="h-5 w-5 text-violet-500" />
+                    <h3 className="text-base font-bold text-sky-950 dark:text-slate-100 mb-5 flex items-center gap-1.5">
+                      <DollarSign className="h-5 w-5 text-sky-600 dark:text-sky-400" />
                       Budget Cost Allocation
                     </h3>
                     <div className="space-y-4">
-                      {/* Accomodation */}
+                      {/* Accommodation */}
                       <div>
                         <div className="flex justify-between text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                           <span>🏨 Accommodation (35%)</span>
                           <span>${accomodationCost.toLocaleString()}</span>
                         </div>
-                        <div className="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                          <div className="h-full bg-violet-500 rounded-full" style={{ width: '35%' }} />
+                        <div className="w-full h-3 bg-sky-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                          <div className="h-full bg-sky-500 rounded-full" style={{ width: '35%' }} />
                         </div>
                       </div>
 
@@ -335,8 +336,8 @@ export default function ItineraryPlanner({
                           <span>✈️ Flights & Transit (25%)</span>
                           <span>${flightCost.toLocaleString()}</span>
                         </div>
-                        <div className="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                          <div className="h-full bg-teal-400 rounded-full" style={{ width: '25%' }} />
+                        <div className="w-full h-3 bg-sky-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                          <div className="h-full bg-emerald-400 rounded-full" style={{ width: '25%' }} />
                         </div>
                       </div>
 
@@ -346,7 +347,7 @@ export default function ItineraryPlanner({
                           <span>🍴 Dining & Food (20%)</span>
                           <span>${foodCost.toLocaleString()}</span>
                         </div>
-                        <div className="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div className="w-full h-3 bg-sky-100 dark:bg-slate-800 rounded-full overflow-hidden">
                           <div className="h-full bg-amber-400 rounded-full" style={{ width: '20%' }} />
                         </div>
                       </div>
@@ -357,18 +358,18 @@ export default function ItineraryPlanner({
                           <span>🎭 Sightseeing & Activities (20%)</span>
                           <span>${activitiesCost.toLocaleString()}</span>
                         </div>
-                        <div className="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                          <div className="h-full bg-rose-400 rounded-full" style={{ width: '20%' }} />
+                        <div className="w-full h-3 bg-sky-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                          <div className="h-full bg-orange-400 rounded-full" style={{ width: '20%' }} />
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Pro Tip */}
-                  <div className="p-4 rounded-2xl bg-violet-500/5 border border-violet-500/10 flex items-start gap-3">
-                    <Info className="h-5 w-5 text-violet-500 shrink-0 mt-0.5" />
+                  <div className="p-4 rounded-2xl bg-sky-500/5 border border-sky-500/10 flex items-start gap-3">
+                    <Info className="h-5 w-5 text-sky-600 shrink-0 mt-0.5" />
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
-                      <strong className="text-slate-800 dark:text-slate-200">Explora AI Tip:</strong> Accommodations and transit cost scales can be optimized by traveling 2 weeks before or after local peak holiday dates. Try matching these rates using integrated portals.
+                      <strong className="text-sky-950 dark:text-slate-200">Explora AI Tip:</strong> Accommodations and transit cost scales can be optimized by traveling 2 weeks before or after local peak holiday dates. Try matching these rates using integrated portals.
                     </p>
                   </div>
 
@@ -377,31 +378,31 @@ export default function ItineraryPlanner({
 
               {/* Tab 2: Day-by-Day Accordion Itinerary */}
               {activeTab === 'itinerary' && (
-                <div className="space-y-4 animate-fade-in">
+                <div className="space-y-4 animate-fade-in text-left">
                   {activityList.map((dayPlan) => {
                     const isExpanded = expandedDay === dayPlan.day;
                     return (
                       <div 
                         key={dayPlan.day} 
-                        className="rounded-2xl border border-slate-200/50 dark:border-slate-800/40 bg-white/30 dark:bg-slate-900/35 overflow-hidden transition-all duration-300"
+                        className="rounded-2xl border border-sky-100 dark:border-slate-800/40 bg-white/40 dark:bg-slate-900/35 overflow-hidden transition-all duration-300"
                       >
                         {/* Day Title Bar Toggle */}
                         <button
                           onClick={() => setExpandedDay(isExpanded ? null : dayPlan.day)}
-                          className="w-full px-5 py-4 flex items-center justify-between text-left font-bold font-display text-slate-800 dark:text-slate-100 hover:bg-slate-50/50 dark:hover:bg-slate-900/20 transition-colors"
+                          className="w-full px-5 py-4 flex items-center justify-between text-left font-bold font-display text-sky-950 dark:text-slate-100 hover:bg-sky-50/50 dark:hover:bg-slate-900/20 transition-colors"
                         >
                           <div className="flex items-center gap-3">
-                            <span className="shrink-0 flex items-center justify-center h-8 w-8 rounded-lg bg-violet-600 text-white font-bold text-sm">
+                            <span className="shrink-0 flex items-center justify-center h-8 w-8 rounded-lg bg-sky-600 text-white font-bold text-sm">
                               D{dayPlan.day}
                             </span>
-                            <span className="text-sm sm:text-base">{dayPlan.title}</span>
+                            <span className="text-sm sm:text-base font-semibold">{dayPlan.title}</span>
                           </div>
-                          {isExpanded ? <ChevronUp className="h-5 w-5 text-slate-500" /> : <ChevronDown className="h-5 w-5 text-slate-500" />}
+                          {isExpanded ? <ChevronUp className="h-5 w-5 text-sky-600" /> : <ChevronDown className="h-5 w-5 text-slate-500" />}
                         </button>
 
                         {/* Day Activities Checklist */}
                         {isExpanded && (
-                          <div className="px-5 pb-5 pt-2 border-t border-slate-200/50 dark:border-slate-800/40 space-y-4 divide-y divide-slate-100 dark:divide-slate-800/40">
+                          <div className="px-5 pb-5 pt-2 border-t border-sky-100 dark:border-slate-800/40 space-y-4 divide-y divide-sky-50 dark:divide-slate-800/40">
                             {dayPlan.schedule.map((item, index) => {
                               const activityKey = `${dayPlan.day}-${index}`;
                               const isDone = checkedActivities[activityKey];
@@ -411,21 +412,21 @@ export default function ItineraryPlanner({
                                   onClick={() => toggleActivity(dayPlan.day, index)}
                                   className={`flex items-start gap-4 pt-3.5 first:pt-0 cursor-pointer group transition-colors`}
                                 >
-                                  <div className="mt-1 text-violet-500 hover:scale-110 active:scale-95 transition-all shrink-0">
+                                  <div className="mt-1 text-sky-500 hover:scale-110 active:scale-95 transition-all shrink-0">
                                     {isDone 
-                                      ? <CheckSquare className="h-5 w-5 text-teal-500" /> 
-                                      : <Square className="h-5 w-5 text-slate-400 dark:text-slate-600 group-hover:text-violet-500" />
+                                      ? <CheckSquare className="h-5 w-5 text-emerald-500 animate-pulse" /> 
+                                      : <Square className="h-5 w-5 text-sky-200 dark:text-slate-600 group-hover:text-sky-500" />
                                     }
                                   </div>
                                   <div className="flex-1 text-left">
                                     <div className="flex items-center gap-2 mb-1">
-                                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-sky-600/70 dark:text-slate-500">
                                         <Clock className="h-3 w-3" />
                                         {item.time} ({item.type})
                                       </span>
                                     </div>
                                     <p className={`text-sm sm:text-base font-semibold leading-relaxed transition-all ${
-                                      isDone ? 'line-through text-slate-400 dark:text-slate-600 font-normal' : 'text-slate-700 dark:text-slate-200'
+                                      isDone ? 'line-through text-slate-400 dark:text-slate-650 font-normal' : 'text-slate-700 dark:text-slate-200'
                                     }`}>
                                       {item.activity}
                                     </p>
@@ -447,9 +448,9 @@ export default function ItineraryPlanner({
                   {packingList.map((categoryBlock, catIndex) => (
                     <div 
                       key={categoryBlock.category} 
-                      className="p-5 rounded-2xl border border-slate-200/50 dark:border-slate-800/40 bg-white/30 dark:bg-slate-900/35"
+                      className="p-5 rounded-2xl border border-sky-100 dark:border-slate-800/40 bg-white/40 dark:bg-slate-900/35"
                     >
-                      <h4 className="font-display font-extrabold text-sm sm:text-base uppercase tracking-wider text-slate-800 dark:text-slate-200 border-b border-slate-200/50 dark:border-slate-800/40 pb-2.5 mb-4">
+                      <h4 className="font-display font-extrabold text-sm sm:text-base uppercase tracking-wider text-sky-950 dark:text-slate-200 border-b border-sky-100 dark:border-slate-800/40 pb-2.5 mb-4">
                         {categoryBlock.category}
                       </h4>
                       <ul className="space-y-3">
@@ -462,14 +463,14 @@ export default function ItineraryPlanner({
                               onClick={() => togglePackingItem(catIndex, itemIndex)}
                               className="flex items-center gap-3 cursor-pointer group"
                             >
-                              <div className="text-violet-500 hover:scale-110 active:scale-95 transition-all shrink-0">
+                              <div className="text-sky-500 hover:scale-110 active:scale-95 transition-all shrink-0">
                                 {isPacked 
-                                  ? <CheckSquare className="h-4 w-4 text-teal-500" /> 
-                                  : <Square className="h-4 w-4 text-slate-400 dark:text-slate-600 group-hover:text-violet-500" />
+                                  ? <CheckSquare className="h-4 w-4 text-emerald-500 animate-pulse" /> 
+                                  : <Square className="h-4 w-4 text-sky-200 dark:text-slate-600 group-hover:text-sky-500" />
                                 }
                               </div>
                               <span className={`text-sm font-semibold transition-all leading-normal ${
-                                isPacked ? 'line-through text-slate-400 dark:text-slate-600 font-normal' : 'text-slate-600 dark:text-slate-300'
+                                isPacked ? 'line-through text-slate-400 dark:text-slate-650 font-normal' : 'text-slate-650 dark:text-slate-300'
                               }`}>
                                 {item}
                               </span>
